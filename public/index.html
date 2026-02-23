@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍳 ResepMudah - Asisten Kuliner Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Decorative Elements -->
+    <div class="bg-pattern"></div>
+    <div class="floating-elements">
+        <span class="float-item">🍳</span>
+        <span class="float-item">🥘</span>
+        <span class="float-item">🍲</span>
+        <span class="float-item">🍜</span>
+        <span class="float-item">🥗</span>
+        <span class="float-item">🍕</span>
+    </div>
+
+    <div class="main-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <div class="logo">🍳</div>
+            </div>
+            <h1 class="brand-title">Resep<span class="highlight">Mudah</span></h1>
+            <p class="brand-tagline">Asisten Kuliner Premium dengan Kecerdasan Buatan</p>
+            <div class="status-badge">
+                <span class="pulse"></span>
+                <span>            </div>
+Online</span>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="chat-wrapper">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="header-content">
+                        <div class="avatar">
+                            <span>🍳</span>
+                        </div>
+                        <div class="header-text">
+                            <h2>Chef Assistant</h2>
+                            <p>Tersedia untuk membantu Anda</p>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn" title="Pengaturan"><i class="fas fa-cog"></i></button>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="welcome-animation">
+                        <div class="welcome-icon">👨‍🍳</div>
+                        <h3>Selamat Datang di ResepMudah!</h3>
+                        <p>Saya adalah asisten masak premium Anda. Tanyakan apapun tentang resep, teknik memasak, atau rekomendasi kuliner!</p>
+                    </div>
+                    
+                    <div class="message bot-message">
+                        <div class="message-avatar">🍳</div>
+                        <div class="message-content">
+                            👋 Halo! Saya <strong>ResepMudah</strong>, asisten masak premium Anda.<br><br>
+                            🍽️ Saya siap membantu Anda dengan:<br>
+                            • 📝 Resep masakan lengkap<br>
+                            • 🔪 Teknik memasak profesional<br>
+                            • 💡 Tips & Trik dapur<br>
+                            • 🥗 Rekomendasi menu sehat<br>
+                            • 🔄 Substitusi bahan<br><br>
+                            <em>Silakan ketik pertanyaan Anda di bawah...</em>
+                        </div>
+                        <div class="message-time">Baru saja</div>
+                    </div>
+                </div>
+                
+                <!-- Suggestion Cards -->
+                <div class="suggestion-section">
+                    <p class="suggestion-title"><i class="fas fa-lightbulb"></i> Saran pertanyaan:</p>
+                    <div class="suggestion-chips" id="suggestion-chips">
+                        <span class="chip" onclick="useSuggestion('Buatkan resep nasi goreng istimewa dengan bahan sederhana')">
+                            <i class="fas fa-utensils"></i>🍚 Nasi Goreng Istimewa
+                        </span>
+                        <span class="chip" onclick="useSuggestion('Tips membuat ayam goreng krispi seperti KFC')">
+                            <i class="fas fa-drumstick"></i>🍗 Ayam Krispi
+                        </span>
+                        <span class="chip" onclick="useSuggestion('Apa saja pengganti santan untuk masakan bersantan?')">
+                            <i class="fas fa-leaf"></i>🥥 Substitusi Santan
+                        </span>
+                        <span class="chip" onclick="useSuggestion('Saya punya telur, bawang merah, dan mie instant. Masak apa ya?')">
+                            <i class="fas fa-lightbulb"></i>💡 Kreatif dari Bahan Tersedia
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Input Area -->
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <input type="text" id="user-input" placeholder="Tulis pertanyaan Anda di sini..." autocomplete="off">
+                        <button id="send-button">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Model Info -->
+                <div class="model-info">
+                    <span><i class="fas fa-robot"></i> Powered by Gemini AI</span>
+                    <span class="separator">|</span>
+                    <span id="model-name">gemini-1.5-flash</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Preview -->
+        <div class="features-preview">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Resep Lengkap</h3>
+                <p> Ribuan resep dari makanan tradisional hingga modern</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Tips Ahli</h3>
+                <p>Dapatkan tips memasak dari koki profesional</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Kreatif</h3>
+                <p>Buat hidangan dari bahan yang tersedia</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loader">
+            <div class="loader-icon">🍳</div>
+            <p>Memuat...</p>
+        </div>
+    </div>
+
+    <script>
+        // Loading animation on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-overlay').classList.add('hidden');
+            }, 1500);
+        });
+
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        const modelName = document.getElementById('model-name');
+
+        // Get model info from server
+        fetch('/health')
+            .then(res => res.json())
+            .then(data => {
+                modelName.textContent = data.model;
+            })
+            .catch(() => {
+                modelName.textContent = 'gemini-1.5-flash';
+            });
+
+        function useSuggestion(text) {
+            userInput.value = text;
+            sendMessage();
+            // Smooth scroll to input
+            userInput.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            
+            if (isUser) {
+                messageDiv.innerHTML = `
+                    <div class="message-content">${message.replace(/\n/g, '<br>')}</div>
+                    <div class="message-avatar user-avatar"><i class="fas fa-user"></i></div>
+                    <div class="message-time">Baru saja</div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">🍳</div>
+                    <div class="message-content">${message.replace(/\n/g, '<br>')}</div>
+                    <div class="message-time">Baru saja</div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const indicator = document.createElement('div');
+            indicator.className = 'message bot-message';
+            indicator.id = 'typing-indicator';
+            
+            indicator.innerHTML = `
+                <div class="message-avatar">🍳</div>
+                <div class="typing-content">
+                    <div class="typing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <p class="typing-text">Chef sedang mengetik...</p>
+                </div>
+            `;
+            
+            chatMessages.appendChild(indicator);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            // Hide welcome animation
+            const welcome = document.querySelector('.welcome-animation');
+            if (welcome) welcome.style.display = 'none';
+
+            // Add user message
+            addMessage(message, true);
+            userInput.value = '';
+            sendButton.disabled = true;
+            sendButton.classList.add('loading');
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        temperature: 0.9,
+                        topP: 0.95,
+                        topK: 40,
+                        systemInstruction: "Kamu adalah 'ResepMudah' - Asisten masak dan kuliner premium yang sangat membantu dan profesional. Gunakan bahasa Indonesia yang elegan dan mudah dipahami. Tugas: 1) Memberikan resep masakan lengkap dengan bahan dan langkah, 2) Tips dan trik memasak profesional, 3) Substitusi bahan yang lebih sehat, 4) Rekomendasi menu berdasarkan musim/bahan, 5) Informasi nutrisi makanan. Gunakan emoji 🍳🥘🍲🍕🌟 sesekali untuk membuat percakapan lebih hidup dan menarik."
+                    })
+                });
+
+                const data = await response.json();
+                removeTypingIndicator();
+
+                if (data.success) {
+                    addMessage(data.data.response);
+                } else {
+                    addMessage(`⚠️ Maaf, terjadi kesalahan: ${data.error}`);
+                }
+
+            } catch (error) {
+                removeTypingIndicator();
+                addMessage(`⚠️ Maaf, terjadi kesalahan koneksi: ${error.message}`);
+            } finally {
+                sendButton.disabled = false;
+                sendButton.classList.remove('loading');
+                userInput.focus();
+            }
+        }
+
+        // Event listeners
+        sendButton.addEventListener('click', sendMessage);
+        
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Focus on input
+        userInput.focus();
+
+        // Add floating animation to elements
+        document.querySelectorAll('.float-item').forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.5}s`;
+        });
+    </script>
+</body>
+</html>
