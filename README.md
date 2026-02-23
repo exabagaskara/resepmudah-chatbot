@@ -30,4 +30,4 @@ Chatbot berbasis **Google Gemini AI** yang membantu Anda memasak, mencari resep,
 1. Clone repository
    ```bash
    git clone https://github.com/rizkyardhana/resepmudah-chatbot.git
-   cd resepmudah-chatbot
+   cd resepmudah-chatbot# resepmudah-chatbot
